@@ -11,7 +11,10 @@ const {
   image = "/hero_picture.webp",
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://martinezdom.github.io");
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site || "https://martinezdom.github.io",
+);
 ---
 
 <meta charset="UTF-8" />
@@ -19,20 +22,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://martinez
 <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- SEO Básico -->
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
 
-<!-- Open Graph (Facebook, LinkedIn, WhatsApp, etc.) -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, canonicalURL)} />
 
-<!-- Twitter Cards -->
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />

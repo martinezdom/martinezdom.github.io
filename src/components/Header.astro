@@ -24,22 +24,28 @@ const sections = [
     id="signature-wrapper"
     class="overflow-hidden transition-all duration-300 ease-in-out"
   >
-    <div id="signature" class="signature mb-3 text-3xl font-bold">
+    <div
+      id="signature"
+      class="signature signature-yellow mb-3 text-3xl font-bold transition-all duration-300 ease-in-out"
+    >
       martinezdom
     </div>
   </div>
 
   <nav
     id="main-nav"
-    class="glitter mx-auto flex max-w-[calc(100vw-1.5rem)] items-center gap-2.5 rounded-full border border-indigo-500/40 bg-indigo-500/40 px-3 py-1.5 text-xs font-medium backdrop-blur-xl sm:gap-4 sm:px-4 md:mx-2 md:max-w-fit md:px-6 md:py-2 md:text-sm dark:bg-slate-900/80"
+    class="glitter mx-auto flex max-w-[calc(100vw-1.5rem)] items-center gap-2.5 rounded-full border border-indigo-500/40 bg-indigo-500/40 px-3 py-1.5 text-xs font-medium backdrop-blur-xl transition-all duration-300 sm:gap-4 sm:px-4 md:mx-2 md:max-w-fit md:px-6 md:py-2 md:text-sm dark:border-yellow-400/40 dark:bg-slate-900/80"
   >
-    <div class="flex items-center shrink-0">
+    <div class="flex shrink-0 items-center">
       <LanguageSelector language={language} />
     </div>
 
-    <div class="h-4 border-l border-indigo-500/40 shrink-0 md:h-5"></div>
+    <div
+      class="h-4 shrink-0 border-l border-indigo-500/40 transition-colors duration-300 md:h-5 dark:border-yellow-400/40"
+    >
+    </div>
 
-    <ul class="hidden md:flex items-center md:space-x-6 shrink">
+    <ul class="hidden shrink items-center md:flex md:space-x-6">
       {
         sections.map((section) => (
           <li>
@@ -49,7 +55,7 @@ const sections = [
                   ? "mailto:miguelangelmardom8@gmail.com"
                   : `${prefix}/${section.href}`
               }
-              class="whitespace-nowrap text-slate-900 underline-offset-4 transition-colors duration-200 hover:text-indigo-500 hover:underline dark:text-white dark:hover:text-yellow-400"
+              class="whitespace-nowrap text-slate-900 underline-offset-4 transition-colors duration-300 hover:text-indigo-500 hover:underline dark:text-white dark:hover:text-yellow-400"
             >
               {section.title}
             </a>
@@ -58,9 +64,12 @@ const sections = [
       }
     </ul>
 
-    <div class="hidden md:block h-4 border-l border-indigo-500/40 shrink-0 md:h-5"></div>
+    <div
+      class="hidden h-4 shrink-0 border-l border-indigo-500/40 transition-colors duration-300 md:block md:h-5 dark:border-yellow-400/40"
+    >
+    </div>
 
-    <div class="flex items-center shrink-0">
+    <div class="flex shrink-0 items-center">
       <ThemeToggle language={language} variant="header" />
     </div>
   </nav>
@@ -73,8 +82,6 @@ const sections = [
 
     const signatureHeight = signature.offsetHeight + 12;
     signatureWrapper.style.maxHeight = `${signatureHeight}px`;
-
-    signature.style.transition = "opacity 0.3s ease, transform 0.3s ease";
 
     window.addEventListener("scroll", () => {
       const scrollY = window.scrollY;

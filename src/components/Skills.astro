@@ -9,17 +9,17 @@ interface Props {
 
 const { language } = Astro.props;
 const { skillsSubtitle, skillsFilters, skillsCategories } = language;
-
 ---
 
 <div class="space-y-8">
-  {skillsSubtitle && (
-    <p class="max-w-2xl text-base text-gray-600 md:text-lg dark:text-gray-400">
-      {skillsSubtitle}
-    </p>
-  )}
+  {
+    skillsSubtitle && (
+      <p class="max-w-2xl text-base text-gray-600 md:text-lg dark:text-gray-400">
+        {skillsSubtitle}
+      </p>
+    )
+  }
 
-  <!-- Selector segmentado de habilidades -->
   <div class="flex justify-center">
     <div
       class="inline-flex items-center rounded-full border border-indigo-500/20 bg-slate-100/90 p-1.5 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-900/90"
@@ -27,7 +27,7 @@ const { skillsSubtitle, skillsFilters, skillsCategories } = language;
       <button
         type="button"
         data-filter="cybersecurity"
-        class="skill-filter-btn inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 bg-indigo-600 text-white shadow-xs dark:bg-yellow-400 dark:text-slate-950 focus:outline-none"
+        class="skill-filter-btn inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-xs transition-all duration-300 focus:outline-none dark:bg-yellow-400 dark:text-slate-950"
       >
         <Shield class="size-4 shrink-0" />
         {skillsFilters.cybersecurity}
@@ -35,7 +35,7 @@ const { skillsSubtitle, skillsFilters, skillsCategories } = language;
       <button
         type="button"
         data-filter="development"
-        class="skill-filter-btn inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-all duration-200 bg-transparent text-slate-600 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-yellow-400 focus:outline-none"
+        class="skill-filter-btn inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-transparent px-5 py-2 text-sm font-medium text-slate-600 transition-all duration-300 hover:text-indigo-600 focus:outline-none dark:text-slate-400 dark:hover:text-yellow-400"
       >
         <Code class="size-4 shrink-0" />
         {skillsFilters.development}
@@ -43,7 +43,6 @@ const { skillsSubtitle, skillsFilters, skillsCategories } = language;
     </div>
   </div>
 
-  <!-- Grid de tarjetas de habilidades -->
   <div id="skills-grid" class="grid grid-cols-1 gap-6 md:grid-cols-2">
     {
       skillsCategories?.map((category) => {
@@ -55,9 +54,7 @@ const { skillsSubtitle, skillsFilters, skillsCategories } = language;
           >
             <div>
               <div class="mb-4 flex items-center gap-3">
-                <div
-                  class="flex size-11 items-center justify-center rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-indigo-500 dark:border-yellow-400/20 dark:bg-yellow-400/10 dark:text-yellow-400"
-                >
+                <div class="flex size-11 items-center justify-center rounded-xl border border-indigo-500/20 bg-indigo-500/10 text-indigo-500 dark:border-yellow-400/20 dark:bg-yellow-400/10 dark:text-yellow-400">
                   {category.iconName === "offensive" && (
                     <svg
                       class="size-6"
@@ -188,12 +185,10 @@ const { skillsSubtitle, skillsFilters, skillsCategories } = language;
               </p>
             </div>
 
-            <ul class="flex flex-wrap gap-2 pt-3 border-t border-gray-200/60 dark:border-slate-800/80">
+            <ul class="flex flex-wrap gap-2 border-t border-gray-200/60 pt-3 dark:border-slate-800/80">
               {category.skills.map((skill) => (
                 <li>
-                  <span
-                    class="inline-flex items-center rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-700 shadow-2xs transition-all duration-200 hover:scale-105 hover:border-indigo-500 hover:text-indigo-600 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-yellow-400 dark:hover:text-yellow-400"
-                  >
+                  <span class="inline-flex items-center rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-700 shadow-2xs transition-all duration-300 hover:scale-105 hover:border-indigo-500 hover:text-indigo-600 dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:border-yellow-400 dark:hover:text-yellow-400">
                     {skill}
                   </span>
                 </li>
@@ -235,7 +230,6 @@ const { skillsSubtitle, skillsFilters, skillsCategories } = language;
       btn.onclick = () => {
         const filter = btn.getAttribute("data-filter");
 
-        // Actualizar estilos del botón activo / inactivo
         filterButtons.forEach((b) => {
           if (b === btn) {
             b.classList.remove(...inactiveClasses);
@@ -246,7 +240,6 @@ const { skillsSubtitle, skillsFilters, skillsCategories } = language;
           }
         });
 
-        // Filtrar tarjetas
         skillCards.forEach((card) => {
           const cardType = card.getAttribute("data-type");
           if (cardType === filter) {
